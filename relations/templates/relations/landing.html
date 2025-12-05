@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <section class="glass-card p-4 p-md-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-start mb-4">
+        <div>
+          <span class="badge bg-warning text-dark badge-pill mb-2">
+            Django Relationships + Auth Demo
+          </span>
+          <h1 class="h3 h-md-2 fw-bold mb-2">
+            Visualize <span class="text-warning">One-to-One</span>,
+            <span class="text-secondary">One-to-Many</span>,
+            and <span style="color:#8b5cf6;">Many-to-Many</span> in one screen.
+          </h1>
+          <p class="text-muted mb-0">
+            Minimal project, clean UI. Use it to explain how Django model relationships actually behave
+            after login.
+          </p>
+        </div>
+        <div class="mt-3 mt-md-0 text-md-end">
+          {% if not user.is_authenticated %}
+            <p class="small text-muted mb-2">Start by creating an account:</p>
+            <a href="{% url 'signup' %}" class="btn btn-accent btn-sm mb-2">Create free demo account</a><br>
+            <a href="{% url 'login' %}" class="btn btn-secondary-accent btn-sm">I already have one</a>
+          {% else %}
+            <p class="small text-muted mb-2">You're signed in. Jump into relationships:</p>
+            <a href="{% url 'idcard_list' %}" class="btn btn-accent btn-sm mb-2">
+              Manage One-to-One (ID Cards)
+            </a><br>
+            <a href="{% url 'department_list' %}" class="btn btn-secondary-accent btn-sm me-2">Departments</a>
+            <a href="{% url 'project_list' %}" class="btn btn-secondary-accent btn-sm">Projects</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="row g-3">
+        {% if user.is_authenticated %}
+          <div class="col-md-3">
+            <div class="border rounded-4 p-3 h-100 bg-white">
+              <h6 class="fw-semibold mb-1">Departments</h6>
+              <p class="display-6 mb-0">{{ departments_count }}</p>
+              <p class="text-muted small mb-2">One department, many employees.</p>
+              <a href="{% url 'department_list' %}" class="btn btn-sm btn-link p-0">View table →</a>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="border rounded-4 p-3 h-100 bg-white">
+              <h6 class="fw-semibold mb-1">Employees</h6>
+              <p class="display-6 mb-0">{{ employees_count }}</p>
+              <p class="text-muted small mb-2">Shared between all examples.</p>
+              <a href="{% url 'employee_list' %}" class="btn btn-sm btn-link p-0">View table →</a>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="border rounded-4 p-3 h-100 bg-white">
+              <h6 class="fw-semibold mb-1">ID Cards</h6>
+              <p class="display-6 mb-0">{{ id_cards_count }}</p>
+              <p class="text-muted small mb-2">One-to-One with employees.</p>
+              <a href="{% url 'idcard_list' %}" class="btn btn-sm btn-link p-0">View table →</a>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="border rounded-4 p-3 h-100 bg-white">
+              <h6 class="fw-semibold mb-1">Projects</h6>
+              <p class="display-6 mb-0">{{ projects_count }}</p>
+              <p class="text-muted small mb-2">Many employees ↔ many projects.</p>
+              <a href="{% url 'project_list' %}" class="btn btn-sm btn-link p-0">View table →</a>
+            </div>
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="border rounded-4 p-4 bg-white">
+              <h5 class="fw-semibold mb-2">What you will see after login</h5>
+              <ul class="small text-muted mb-0">
+                <li>Tables for Departments, Employees, Employee ID Cards, and Projects.</li>
+                <li>Each table has an inline form + “Add” button to quickly create demo data.</li>
+                <li>Perfect to show foreign keys, one-to-one, and many-to-many behavior in one place.</li>
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

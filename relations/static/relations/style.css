@@ -1,0 +1,45 @@
+body {
+    background: radial-gradient(circle at top left, #fef3c7, #fdf2f8, #eff6ff);
+    min-height: 100vh;
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.btn-accent {
+    background-color: #f97316; /* orange */
+    border-color: #ea580c;
+    color: #111827;
+}
+.btn-accent:hover {
+    background-color: #ea580c;
+    border-color: #c2410c;
+    color: #0f172a;
+}
+
+.btn-secondary-accent {
+    background-color: #8b5cf6; /* violet */
+    border-color: #7c3aed;
+    color: white;
+}
+.btn-secondary-accent:hover {
+    background-color: #7c3aed;
+    border-color: #6d28d9;
+    color: white;
+}
+
+.glass-card {
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    box-shadow: 0 22px 45px rgba(15, 23, 42, 0.18);
+}
+
+.badge-pill {
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+}

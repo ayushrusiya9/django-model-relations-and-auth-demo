@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-5 mb-4">
+    <div class="glass-card p-4">
+      <h2 class="h5 fw-bold mb-3">Add Department (One → Many root)</h2>
+      <p class="text-muted small mb-3">
+        Each department can have many employees. This is the "one" side of the one-to-many relationship.
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-accent">Add Department</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="glass-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 fw-bold mb-0">Departments</h2>
+        <span class="badge bg-warning text-dark badge-pill">{{ departments|length }} total</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Employees count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for dept in departments %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ dept.name }}</td>
+                <td>{{ dept.location|default:"—" }}</td>
+                <td>{{ dept.employees.count }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted small">
+                  No departments yet. Use the form to add one.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

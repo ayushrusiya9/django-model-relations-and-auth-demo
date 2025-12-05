@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <div class="glass-card p-4">
+      <h2 class="h4 fw-bold mb-3">Welcome back</h2>
+      <p class="text-muted small mb-4">Sign in to manage the relationship tables.</p>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+          {% for error in form.non_field_errors %}
+            <div class="text-danger small mb-2">{{ error }}</div>
+          {% endfor %}
+        {% endif %}
+        <button type="submit" class="btn btn-secondary-accent w-100">Sign in</button>
+      </form>
+      <p class="small text-muted mt-3 mb-0">
+        Need an account?
+        <a href="{% url 'signup' %}">Create one</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
